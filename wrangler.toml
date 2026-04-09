@@ -1,0 +1,33 @@
+# wrangler.toml — Cloudflare Workers + Pages configuration
+# Deploy: npx wrangler pages deploy ./out
+
+name = "strk-smp"
+compatibility_date = "2024-01-01"
+
+# Pages project settings
+pages_build_output_dir = "./out"
+
+# ── Environment Variables ────────────────────────────────
+# Add secrets via CLI (NEVER commit real values):
+#   npx wrangler secret put DISCORD_TOKEN
+#   npx wrangler secret put GUILD_ID
+#   npx wrangler secret put MC_SERVER_IP
+
+[vars]
+# Public vars (safe to commit)
+ENVIRONMENT = "production"
+SITE_NAME = "STRK SMP"
+MC_SERVER_IP = "play.strksmp.net"
+
+# ── KV Namespaces (optional — for extended caching) ─────
+# Create with: npx wrangler kv:namespace create "CACHE"
+# [[kv_namespaces]]
+# binding = "CACHE"
+# id = "your_kv_namespace_id"
+
+# ── Routing ─────────────────────────────────────────────
+# Cloudflare Pages Functions handle /api/* routes automatically
+# from the /functions directory
+
+[build]
+command = "npm run build"
