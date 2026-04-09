@@ -1,30 +1,32 @@
 import { useEffect, useRef, useState } from 'react';
 import { useInView } from 'framer-motion';
 
-export default function AnimatedCounter({ target, suffix = '', duration = 2000, className = '' }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true });
-  const started = useRef(false);
+export default function AnimatedCounter({ target, suffix = '', duration = 1800 }) {
+  const [count, setCount]   = useState(0);
+  const ref                 = useRef(null);
+  const isInView            = useInView(ref, { once: true, margin: '-60px' });
+  const hasAnimated         = useRef(false);
 
   useEffect(() => {
-    if (!inView || started.current) return;
-    started.current = true;
+    if (!isInView || hasAnimated.current) return;
+    hasAnimated.current = true;
 
-    const startTime = performance.now();
-    const animate = (currentTime) => {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      // Ease out cubic
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.floor(eased * target));
-      if (progress < 1) requestAnimationFrame(animate);
-    };
-    requestAnimationFrame(animate);
-  }, [inView, target, duration]);
+    let start     = 0;
+    const step    = target / (duration / 16);
+    const timer   = setInterval(() => {
+      start += step;
+      if (start >= target) {
+        setCount(target);
+        clearInterval(timer);
+      } else {
+        setCount(Math.floor(start));
+      }
+    }, 16);
+    return () => clearInterval(timer);
+  }, [isInView, target, duration]);
 
   return (
-    <span ref={ref} className={className}>
+    <span ref={ref}>
       {count.toLocaleString()}{suffix}
     </span>
   );

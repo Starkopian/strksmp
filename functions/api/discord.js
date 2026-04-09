@@ -53,7 +53,7 @@ export default {
           headers: {
             Authorization: `Bot ${token}`,
             'Content-Type': 'application/json',
-            'User-Agent': 'STRKSMP-Website (https://strksmp.net, 1.0)',
+            'User-Agent': 'STRKSMP-Website (https://strksmp.pages.dev/, 1.0)',
           },
         }
       );
@@ -73,7 +73,7 @@ export default {
           {
             headers: {
               Authorization: `Bot ${token}`,
-              'User-Agent': 'STRKSMP-Website (https://strksmp.net, 1.0)',
+              'User-Agent': 'STRKSMP-Website (https://strksmp.pages.dev/, 1.0)',
             },
           }
         );

@@ -230,7 +230,7 @@ export default function Store() {
               <p className="text-gray-500 text-sm leading-relaxed">
                 All rank purchases are <span className="text-[var(--neon-green)]">permanent</span> and never expire.
                 Ranks stack — purchasing Elite grants all Knight perks.
-                For support, join our <a href="https://discord.gg/strksmp" target="_blank" rel="noreferrer" className="text-[#5865f2] hover:underline">Discord</a> and open a ticket.
+                For support, join our <a href="https://discord.gg/vJuHxN49ej" target="_blank" rel="noreferrer" className="text-[#5865f2] hover:underline">Discord</a> and open a ticket.
               </p>
             </div>
           </FadeUp>

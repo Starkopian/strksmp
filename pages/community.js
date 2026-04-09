@@ -30,7 +30,7 @@ const SOCIALS = [
   {
     name: 'Discord',
     handle: 'discord.gg/strksmp',
-    href: 'https://discord.gg/strksmp',
+    href: 'https://discord.gg/vJuHxN49ej',
     color: '#5865f2',
     bg: 'rgba(88,101,242,0.1)',
     border: 'rgba(88,101,242,0.3)',
