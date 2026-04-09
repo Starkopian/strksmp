@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Copy, Check, Users, RefreshCw, Server, Wifi, WifiOff } from 'lucide-react';
 
 // !! Updated to the real server IP !!
-const SERVER_IP = 'strong-cycling.gl.joinmc.link';
+const SERVER_IP = 'strong-cycling.gl.joinmc.link:25565';
 const MC_API    = `https://api.mcsrvstat.us/2/${SERVER_IP}`;
 
 export default function ServerStatus() {
