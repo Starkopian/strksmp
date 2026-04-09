@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Copy, Check, Wifi, WifiOff, Users, RefreshCw, Server } from 'lucide-react';
 
-const SERVER_IP = 'play.strksmp.net';
+const SERVER_IP = 'strong-cycling.gl.joinmc.link';
 
 export default function ServerStatus() {
   const [status, setStatus] = useState(null);
